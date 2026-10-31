@@ -1,139 +1,422 @@
-<!DOCTYPE html>
-<html lang="es-MX">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minlux Software | Punto de venta y apps para negocios</title>
-  <meta name="description" content="Minlux Software desarrolla Punto Panadería, un punto de venta para tablets Android pensado para pequeños negocios en México, además de apps y juegos para Android.">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minlux Software</title>
+<meta name="description" content="Minlux Caja: el punto de venta sencillo para cualquier negocio. Funciona en tu celular o tablet Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --surface:#ffffff;
+    --ink:#0b1220;
+    --ink-2:#3b4556;
+    --ink-3:#6b7587;
+    --line:#e3e6ec;
+    --accent:#1f5eff;
+    --accent-ink:#ffffff;
+    --accent-soft:#e8eeff;
+    --dark:#0b1220;
+    --dark-2:#141d2f;
+    --radius:14px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  /* Navegación */
+  header{position:sticky;top:0;z-index:20;background:rgba(246,247,249,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:34px;width:auto;display:block}
+  .brand .word{font-weight:800;font-size:20px;letter-spacing:.18em;display:none}
+  .nav-links{display:flex;gap:32px;font-size:14px;font-weight:600;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s;font-family:inherit}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#1548d4}
+  .btn-ghost{border-color:var(--line);background:var(--surface);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink-3)}
+  .nav .btn{height:40px;padding:0 18px;font-size:14px}
+
+  /* Hero */
+  .hero{padding:88px 0 96px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(600px 400px at 85% 20%,rgba(31,94,255,.12),transparent 70%),
+      linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 64px;
+    mask-image:linear-gradient(to bottom,#000 30%,transparent 90%);opacity:.9;pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-size:13px;font-weight:600;color:var(--ink-2)}
+  .tag b{background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:999px;font-weight:700}
+  h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:24px 0 22px}
+  h1 span{color:var(--accent)}
+  .lead{font-size:19px;color:var(--ink-2);max-width:540px}
+  .hero-cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .hero-points{display:flex;gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .hero-points div{font-size:14px;color:var(--ink-3)}
+  .hero-points strong{display:block;font-size:15px;color:var(--ink)}
+
+  /* Dispositivos (espacio para capturas) */
+  .devices{position:relative;height:500px}
+  .tablet{position:absolute;right:0;top:20px;width:92%;aspect-ratio:4/3;background:var(--dark);border-radius:26px;padding:14px;box-shadow:0 40px 80px -30px rgba(11,18,32,.45)}
+  .phone{position:absolute;left:0;bottom:0;width:34%;aspect-ratio:9/19;background:var(--dark);border-radius:30px;padding:9px;box-shadow:0 30px 60px -20px rgba(11,18,32,.5);border:1px solid #2a3448}
+  .screen{width:100%;height:100%;border-radius:14px;background:#f2f4f8;overflow:hidden;display:flex;flex-direction:column}
+  .phone .screen{border-radius:22px}
+  .screen img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Interfaz ilustrativa mientras llegan las capturas */
+  .ui-bar{height:12%;background:#ffffff;border-bottom:1px solid #e3e6ec;display:flex;align-items:center;padding:0 5%;gap:6px}
+  .ui-bar i{display:block;height:28%;border-radius:4px;background:#d7dce5}
+  .ui-body{flex:1;display:grid;grid-template-columns:1.6fr 1fr;gap:4%;padding:4%}
+  .ui-items{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;align-content:start}
+  .ui-items i{display:block;aspect-ratio:1.2;border-radius:8px;background:#ffffff;border:1px solid #e3e6ec}
+  .ui-ticket{background:#ffffff;border:1px solid #e3e6ec;border-radius:8px;padding:8%;display:flex;flex-direction:column;gap:8%}
+  .ui-ticket i{display:block;height:6%;border-radius:3px;background:#e3e6ec}
+  .ui-ticket .pay{margin-top:auto;height:16%;background:var(--accent);border-radius:6px}
+  .ui-phone{flex:1;padding:10% 8%;display:flex;flex-direction:column;gap:6%}
+  .ui-phone .k{background:#ffffff;border:1px solid #e3e6ec;border-radius:10px;padding:10%}
+  .ui-phone .k i{display:block;height:8px;border-radius:3px;background:#e3e6ec;margin-bottom:8px;width:55%}
+  .ui-phone .k b{display:block;height:16px;border-radius:4px;background:var(--dark);width:80%}
+  .ui-phone .chart{flex:1;background:#ffffff;border:1px solid #e3e6ec;border-radius:10px;display:flex;align-items:flex-end;gap:8%;padding:10%}
+  .ui-phone .chart i{flex:1;background:var(--accent);border-radius:3px;opacity:.85}
+
+  /* Secciones */
+  section{padding:104px 0}
+  .eyebrow{color:var(--accent);margin-bottom:16px;display:block}
+  h2{font-size:clamp(30px,3.6vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:720px}
+  .sec-lead{font-size:18px;color:var(--ink-2);max-width:620px;margin-top:18px}
+
+  /* Beneficios */
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:56px}
+  .feature{background:var(--surface);padding:32px 28px 36px}
+  .feature .n{color:var(--ink-3)}
+  .feature h3{font-size:19px;letter-spacing:-.01em;margin:40px 0 10px}
+  .feature p{font-size:15px;color:var(--ink-2)}
+
+  /* Comparación */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+  .cmp{border-radius:var(--radius);padding:36px;border:1px solid var(--line);background:var(--surface)}
+  .cmp.us{background:var(--dark);border-color:var(--dark);color:#fff}
+  .cmp h3{font-size:20px;margin-bottom:24px}
+  .cmp ul{list-style:none;display:grid;gap:14px}
+  .cmp li{display:flex;gap:14px;font-size:16px;color:var(--ink-2);padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .cmp.us li{color:#c9d1df;border-color:#24304a}
+  .cmp li:last-child{border:0;padding:0}
+  .cmp li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:#c3c9d4}
+  .cmp.us li::before{background:var(--accent)}
+
+  /* Minlux Dueño */
+  .owner{background:var(--dark);color:#fff;border-radius:24px;padding:72px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;overflow:hidden}
+  .owner::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(31,94,255,.35),transparent 70%)}
+  .owner h2{color:#fff}
+  .owner .sec-lead{color:#aeb8cb}
+  .owner-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+  .owner-list div{background:var(--dark-2);border:1px solid #24304a;border-radius:12px;padding:22px}
+  .owner-list strong{display:block;font-size:16px;margin-bottom:4px}
+  .owner-list span{font-size:14px;color:#94a0b6}
+
+  /* Productos */
+  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:56px}
+  .product{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .product:hover{border-color:#c3c9d4;transform:translateY(-2px)}
+  .art{height:190px;position:relative;overflow:hidden}
+  .art.caja{background:linear-gradient(135deg,#1f5eff,#0b1f66)}
+  .art.caja::before{content:"";position:absolute;left:12%;right:12%;top:28%;bottom:-20%;background:#fff;border-radius:12px;opacity:.95;box-shadow:0 0 0 10px rgba(255,255,255,.15)}
+  .art.caja::after{content:"";position:absolute;left:18%;top:38%;width:40%;height:10px;border-radius:4px;background:#d7dce5;box-shadow:0 22px 0 #e3e6ec,0 44px 0 #e3e6ec}
+  .art.duenio{background:linear-gradient(135deg,#0b1220,#1d2b4a)}
+  .art.duenio::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:22%;width:110px;bottom:-30px;border-radius:20px;border:2px solid #3a4a6b;background:#141d2f}
+  .art.duenio::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:24px;width:70px;height:60px;background:linear-gradient(to top,#1f5eff 0 40%,transparent 40%) 0 100%/14px 100% no-repeat,linear-gradient(to top,#1f5eff 0 70%,transparent 70%) 28px 100%/14px 100% no-repeat,linear-gradient(to top,#1f5eff 0 55%,transparent 55%) 56px 100%/14px 100% no-repeat}
+  .art.cubos{background:linear-gradient(135deg,#ff7a1a,#e0480b);display:grid;place-items:center}
+  .art.cubos .cube{display:grid;grid-template-columns:repeat(3,30px);gap:5px;transform:rotate(-12deg)}
+  .art.cubos .cube i{width:30px;height:30px;border-radius:6px;background:rgba(255,255,255,.92)}
+  .art.cubos .cube i:nth-child(3n+2){background:rgba(255,255,255,.55)}
+  .art.cubos .cube i:nth-child(5){background:#0b1220}
+  .art.bosque{background:linear-gradient(to top,#05080a,#0d1a17 60%,#1a2c27)}
+  .art.bosque::before{content:"";position:absolute;inset:auto 0 0 0;height:75%;background:
+      linear-gradient(to top,#05080a,transparent),
+      repeating-linear-gradient(90deg,transparent 0 22px,#0a1311 22px 30px,transparent 30px 61px,#0c1714 61px 66px,transparent 66px 97px)}
+  .art.bosque::after{content:"";position:absolute;right:22%;top:24%;width:44px;height:44px;border-radius:50%;background:#d9e2dc;box-shadow:0 0 40px 10px rgba(217,226,220,.25)}
+  .p-body{padding:28px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .p-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .p-body h3{font-size:21px;letter-spacing:-.01em}
+  .p-body p{color:var(--ink-2);font-size:15px}
+  .status{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .status.soon{background:var(--accent-soft);color:var(--accent)}
+  .status.dev{background:#f1f2f5;color:var(--ink-3)}
+  .p-meta{margin-top:auto;padding-top:16px;color:var(--ink-3)}
+
+  /* Contacto */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+  .mail{margin-top:32px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .mail .mono{color:var(--ink-3);display:block;margin-bottom:6px}
+  .mail a{font-weight:700;font-size:18px;color:var(--accent);word-break:break-all}
+  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:grid;gap:18px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  label{display:grid;gap:8px;font-size:14px;font-weight:600;color:var(--ink-2)}
+  input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;outline:none;transition:border-color .15s,background .15s;width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);background:#fff}
+  textarea{min-height:140px;resize:vertical}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg input{display:none}
+  .seg label{display:inline-flex;padding:9px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px;background:var(--bg)}
+  .seg input:checked + label{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .note{font-size:13px;color:var(--ink-3)}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--ink-3)}
+  .foot .brand img{height:26px}
+
+  /* Responsivo */
+  @media (max-width:980px){
+    .hero-grid,.owner,.contact{grid-template-columns:1fr}
+    .devices{height:420px;max-width:560px}
+    .features{grid-template-columns:1fr 1fr}
+    .owner{padding:48px 28px}
+    .nav-links{display:none}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    section{padding:72px 0}
+    .hero{padding:56px 0 64px}
+    .devices{height:320px}
+    .features,.compare,.products,.owner-list,.row{grid-template-columns:1fr}
+    form{padding:24px}
+    .cmp{padding:28px}
+  }
+</style>
 </head>
 <body>
 
 <header>
-  <div class="contenedor nav">
-    <a href="#inicio" class="marca"><img src="logo.png" alt="Logo Minlux">MINLUX SOFTWARE</a>
-    <ul>
-      <li><a href="#punto-POA">Punto de venta</a></li>
-      <li><a href="#apps">Apps y juegos</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Minlux Software">
+      <!-- Cambia "logo.png" por el nombre del archivo de tu logotipo -->
+      <img src="logo.png" alt="Minlux" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="word">MINLUX</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#caja">Minlux Caja</a>
+      <a href="#duenio">Minlux Dueño</a>
+      <a href="#apps">Aplicaciones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="btn btn-primary">Contáctanos</a>
   </div>
 </header>
 
 <main>
-  <!-- PORTADA -->
-  <section class="hero" id="inicio">
-    <div class="contenedor">
+
+  <!-- Producto principal -->
+  <section class="hero" id="caja">
+    <div class="wrap hero-grid">
       <div>
-        <h1>Software práctico para <span>negocios mexicanos</span></h1>
-        <p>En Minlux Software creamos herramientas sencillas y a buen precio para que tu negocio venda más y lleve mejor el control, desde una tablet Android.</p>
-        <div class="botones">
-          <a class="btn btn-principal" href="#punto-POS">Conoce el punto de venta</a>
-          <a class="btn btn-borde" href="#apps">Ver nuestras apps</a>
+        <span class="tag"><b>Nuevo</b> Minlux Caja para Android</span>
+        <h1>¿Buscas un punto de venta? <span>Conoce Minlux Caja.</span></h1>
+        <p class="lead">El punto de venta sencillo para cualquier tipo de negocio. Funciona en tu celular o tablet Android, sin computadoras caras ni equipos complicados.</p>
+        <div class="hero-cta">
+          <a href="#contacto" class="btn btn-primary">Quiero Minlux Caja</a>
+          <a href="#beneficios" class="btn btn-ghost">Ver cómo funciona</a>
+        </div>
+        <div class="hero-points">
+          <div><strong>Fácil de usar</strong>Aprendes en minutos</div>
+          <div><strong>Celular o tablet</strong>Usa lo que ya tienes</div>
+          <div><strong>Todo tipo de negocio</strong>Tiendas, abarrotes y más</div>
         </div>
       </div>
-      <img src="logo.png" alt="Minlux Software">
+
+      <!-- Aquí irán las capturas de la aplicación.
+           Para usarlas, reemplaza el contenido de cada .screen por:
+           <img src="captura-tablet.png" alt="Minlux Caja en tablet"> -->
+      <div class="devices" aria-hidden="true">
+        <div class="tablet"><div class="screen">
+          <div class="ui-bar"><i style="width:18%"></i><i style="width:10%;margin-left:auto"></i></div>
+          <div class="ui-body">
+            <div class="ui-items"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ui-ticket"><i style="width:70%"></i><i></i><i style="width:85%"></i><i style="width:60%"></i><div class="pay"></div></div>
+          </div>
+        </div></div>
+        <div class="phone"><div class="screen">
+          <div class="ui-phone">
+            <div class="k"><i></i><b></b></div>
+            <div class="chart"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:70%"></i></div>
+          </div>
+        </div></div>
+      </div>
     </div>
   </section>
 
-  <!-- PUNTO DE VENTA -->
-  <section id="sistema POS">
-    <div class="contenedor producto">
+  <!-- Beneficios -->
+  <section id="beneficios" style="padding-top:40px">
+    <div class="wrap">
+      <span class="eyebrow mono">Por qué Minlux Caja</span>
+      <h2>Todo lo que necesitas para vender, sin complicarte.</h2>
+      <p class="sec-lead">Minlux Caja hace lo mismo que los puntos de venta de computadora, pero de forma más simple, más moderna y desde un dispositivo que cabe en tu mano.</p>
+
+      <div class="features">
+        <div class="feature"><span class="n mono">01</span><h3>Vende rápido</h3><p>Cobra en segundos, con lector de código de barras o buscando tus productos.</p></div>
+        <div class="feature"><span class="n mono">02</span><h3>Controla tu inventario</h3><p>Sabe qué tienes, qué se vende más y qué hace falta surtir.</p></div>
+        <div class="feature"><span class="n mono">03</span><h3>Cortes de caja claros</h3><p>Al final del día ves cuánto vendiste y cuánto debe haber en caja.</p></div>
+        <div class="feature"><span class="n mono">04</span><h3>Para tu equipo</h3><p>Cada empleado entra con su propio PIN y sus propios turnos.</p></div>
+      </div>
+
+      <div class="compare">
+        <div class="cmp">
+          <h3>Punto de venta tradicional</h3>
+          <ul>
+            <li>Necesita una computadora y equipo costoso</li>
+            <li>Programas difíciles de aprender</li>
+            <li>Solo puedes revisar tu negocio estando ahí</li>
+          </ul>
+        </div>
+        <div class="cmp us">
+          <h3>Minlux Caja</h3>
+          <ul>
+            <li>Funciona en el celular o tablet que ya tienes</li>
+            <li>Pantallas simples, pensadas para cualquier persona</li>
+            <li>Revisa tu negocio desde casa con Minlux Dueño</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minlux Dueño -->
+  <section id="duenio" style="padding-top:0">
+    <div class="wrap">
+      <div class="owner">
+        <div style="position:relative;z-index:1">
+          <span class="eyebrow mono" style="color:#7fa0ff">Minlux Dueño</span>
+          <h2>Tu negocio bajo control, aunque no estés ahí.</h2>
+          <p class="sec-lead">Con Minlux Dueño revisas todo desde tu celular, estés en casa o de viaje. Tú decides, tu negocio sigue funcionando.</p>
+        </div>
+        <div class="owner-list">
+          <div><strong>Revisa tus ventas</strong><span>En tiempo real, día por día</span></div>
+          <div><strong>Cambia precios</strong><span>Sin tener que ir al negocio</span></div>
+          <div><strong>Haz cortes de caja</strong><span>Revisa cada turno al momento</span></div>
+          <div><strong>Controla tu inventario</strong><span>Sabe qué falta antes de que se acabe</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Otras aplicaciones -->
+  <section id="apps" style="padding-top:24px">
+    <div class="wrap">
+      <span class="eyebrow mono">Aplicaciones Minlux</span>
+      <h2>Más de Minlux Software.</h2>
+      <p class="sec-lead">Desarrollamos aplicaciones para negocios y entretenimiento. Estos son nuestros productos y lo que viene.</p>
+
+      <div class="products">
+        <article class="product">
+          <div class="art caja"></div>
+          <div class="p-body">
+            <div class="p-head"><h3>Minlux Caja</h3><span class="status soon">Próximamente</span></div>
+            <p>Punto de venta para celular y tablet Android. Ventas, inventario, cortes de caja y control de empleados.</p>
+            <span class="p-meta mono">Negocios · Android</span>
+          </div>
+        </article>
+        <article class="product">
+          <div class="art duenio"></div>
+          <div class="p-body">
+            <div class="p-head"><h3>Minlux Dueño</h3><span class="status soon">Próximamente</span></div>
+            <p>La app para el dueño del negocio. Revisa ventas, cambia precios y controla tu inventario desde cualquier lugar.</p>
+            <span class="p-meta mono">Negocios · Android</span>
+          </div>
+        </article>
+        <article class="product">
+          <div class="art cubos"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="p-body">
+            <div class="p-head"><h3>Cubos 3D</h3><span class="status soon">Próximamente en Google Play</span></div>
+            <p>Resuelve cubos de 2x2 hasta 7x7 y otros rompecabezas en 3D, con controles fáciles y una interfaz limpia.</p>
+            <span class="p-meta mono">Juego · Android</span>
+          </div>
+        </article>
+        <article class="product">
+          <div class="art bosque"></div>
+          <div class="p-body">
+            <div class="p-head"><h3>El Bosque</h3><span class="status dev">En desarrollo</span></div>
+            <p>Un juego de terror y supervivencia en primera persona. Una noche, un bosque y algo que no quiere que salgas.</p>
+            <span class="p-meta mono">Juego · Android y PC</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" style="padding-top:24px">
+    <div class="wrap contact">
       <div>
-        <span class="etiqueta">sistema POS</span>
-        <h2>Sistema POS</h2>
-        <p class="intro">Un punto de venta para tablet Android, fácil de usar y pensado para pequeños negocios: panaderías, tienditas, cafeterías y más.</p>
-        <ul>
-          <li>Cobro rápido con botones grandes, ideal para pantalla táctil</li>
-          <li>Catálogo de productos con precios y categorías</li>
-          <li>Control de ventas del día y cortes de caja</li>
-          <li>Reportes para saber qué se vende más</li>
-          <li>Funciona en tablets Android accesibles</li>
-        </ul>
-        <div class="botones">
-          <a class="btn btn-whats" href="https://wa.me/524423777192?text=Hola%2C%20me%20interesa%20una%20demo%20de%20Punto%20Panader%C3%ADa" target="_blank" rel="noopener">Solicita una demo por WhatsApp</a>
+        <span class="eyebrow mono">Contacto</span>
+        <h2>¿Tienes algún problema o sugerencia?</h2>
+        <p class="sec-lead">Queremos escucharte. Cuéntanos qué pasó o qué te gustaría ver en nuestras aplicaciones y te responderemos lo antes posible.</p>
+        <div class="mail">
+          <span class="mono">Correo electrónico</span>
+          <a href="mailto:minluxsoftware@gmail.com">minluxsoftware@gmail.com</a>
         </div>
       </div>
-      <div class="vista">Aquí irá una captura<br>del Sistema POS</div>
+
+      <form id="form" novalidate>
+        <div>
+          <span style="font-size:14px;font-weight:600;color:var(--ink-2);display:block;margin-bottom:8px">Motivo</span>
+          <div class="seg">
+            <input type="radio" name="tipo" id="t1" value="Problema" checked><label for="t1">Reportar un problema</label>
+            <input type="radio" name="tipo" id="t2" value="Sugerencia"><label for="t2">Sugerencia</label>
+            <input type="radio" name="tipo" id="t3" value="Información"><label for="t3">Quiero información</label>
+          </div>
+        </div>
+        <div class="row">
+          <label>Nombre<input name="nombre" required placeholder="Tu nombre"></label>
+          <label>Aplicación
+            <select name="app">
+              <option>Minlux Caja</option>
+              <option>Minlux Dueño</option>
+              <option>Cubos 3D</option>
+              <option>El Bosque</option>
+              <option>Otra</option>
+            </select>
+          </label>
+        </div>
+        <label>Mensaje<textarea name="mensaje" required placeholder="Escribe aquí tu mensaje"></textarea></label>
+        <button class="btn btn-primary" type="submit" style="justify-self:start">Enviar mensaje</button>
+        <p class="note">Al enviar se abrirá tu aplicación de correo con el mensaje listo.</p>
+      </form>
     </div>
   </section>
 
-  <!-- POR QUÉ MINLUX -->
-  <section class="seccion-alt">
-    <div class="contenedor">
-      <span class="etiqueta">Por qué Minlux</span>
-      <h2>Hecho para el negocio real</h2>
-      <p class="intro">Desarrollamos nuestro software desde la experiencia. </p>
-      <div class="rejilla">
-        <div class="tarjeta">
-          <div class="icono">🛒</div>
-          <h3>Sencillo de usar</h3>
-          <p>Pensado para que cualquier persona del negocio lo aprenda en minutos.</p>
-        </div>
-        <div class="tarjeta">
-          <div class="icono">💰</div>
-          <h3>Precio accesible</h3>
-          <p>Planes pensados para el bolsillo del pequeño comerciante.</p>
-        </div>
-        <div class="tarjeta">
-          <div class="icono">🇲🇽</div>
-          <h3>Soporte en México</h3>
-          <p>Atención directa por WhatsApp, en español y sin complicaciones.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- APPS Y JUEGOS -->
-  <section id="apps">
-    <div class="contenedor">
-      <span class="etiqueta">Apps y juegos</span>
-      <h2>Nuestras apps para Android</h2>
-      <p class="intro">Además del punto de venta, creamos apps y juegos para Android.</p>
-      <div class="rejilla">
-        <div class="tarjeta">
-          <div class="icono">🧩</div>
-          <h3>Cubo 3D</h3>
-          <p>Resuelve el clásico cubo 3x3 en 3D con controles táctiles. Próximamente más cubos y puzzles.</p>
-          <p style="margin-top:12px"><strong>Próximamente en Google Play</strong> · <a href="privacidad-cubo.html">Política de privacidad</a></p>
-        </div>
-        <div class="tarjeta">
-          <div class="icono">🧾</div>
-          <h3>Sistema POS</h3>
-          <p>Punto de venta para tablets Android. Solicita tu demo gratuita.</p>
-        </div>
-        <div class="tarjeta">
-          <div class="icono">✨</div>
-          <h3>Más en camino</h3>
-          <p>Seguimos desarrollando nuevas herramientas y juegos.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section class="seccion-alt contacto" id="contacto">
-    <div class="contenedor">
-      <span class="etiqueta">Contacto</span>
-      <h2>¿Platicamos?</h2>
-      <p class="intro" style="margin:0 auto">Escríbenos para pedir una demo, resolver dudas o cotizar un desarrollo a la medida.</p>
-      <div class="botones">
-        <a class="btn btn-whats" href="https://wa.me/524423777192" target="_blank" rel="noopener">WhatsApp: 442 377 7192</a>
-        <a class="btn btn-borde" href="mailto:minluxsoftware@gmail.com">minluxsoftware@gmail.com</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="contenedor">
-    <span>© 2026 Minlux Software. Hecho en México.</span>
-    <span><a href="privacidad-cubo.html">Privacidad Cubo Mágico 3D</a> · <a href="mailto:minluxsoftware@gmail.com">Contacto</a></span>
+  <div class="wrap foot">
+    <a href="#" class="brand">
+      <img src="logo.png" alt="Minlux" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="word" style="font-size:16px">MINLUX</span>
+    </a>
+    <span>© 2026 Minlux Software. Todos los derechos reservados.</span>
+    <a href="mailto:minluxsoftware@gmail.com">minluxsoftware@gmail.com</a>
   </div>
 </footer>
 
+<script>
+  document.getElementById('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target;
+    if(!f.nombre.value.trim() || !f.mensaje.value.trim()){
+      (f.nombre.value.trim() ? f.mensaje : f.nombre).focus();
+      return;
+    }
+    var tipo = f.querySelector('input[name="tipo"]:checked').value;
+    var asunto = tipo + ' - ' + f.app.value;
+    var cuerpo = 'Nombre: ' + f.nombre.value + '\nAplicación: ' + f.app.value + '\n\n' + f.mensaje.value;
+    window.location.href = 'mailto:minluxsoftware@gmail.com?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+  });
+</script>
 </body>
 </html>
