@@ -19,20 +19,24 @@
 <main class="legal">
   <div class="contenedor">
     <h1>Política de privacidad</h1>
-    <p class="fecha">Minlux Caja y Minlux Dueño · Última actualización: [FECHA DE PUBLICACIÓN]</p>
+    <p class="fecha">Minlux Caja y Minlux Dueño · Última actualización: 25 de diciembre de 2026</p>
 
     <p>Esta política explica qué información manejan las apps <strong>Minlux Caja</strong> (punto de venta para tablet) y <strong>Minlux Dueño</strong> (app para el celular del dueño del negocio), desarrolladas por Minlux Software (el "Desarrollador"), para qué se usa y cómo se puede borrar.</p>
 
     <h2>1. Qué información se guarda</h2>
-    <p>Las apps <strong>no piden ni guardan datos de los clientes</strong> que compran en el negocio: las ventas se registran sin nombre, teléfono ni ningún dato de quien compra.</p>
+    <p>Las ventas se registran sin ningún dato de quien compra, <strong>salvo que el negocio use el fiado</strong> (ver "Clientes con fiado").</p>
     <ul>
-      <li><strong>Trabajadores del negocio:</strong> nombre, nombre de usuario, puesto (cajero o administrador) y sueldo mensual, para entrar a la app, saber quién hizo cada venta y corte, y calcular la ganancia del negocio.</li>
-      <li><strong>Contraseñas y preguntas de seguridad:</strong> se guardan <strong>solo en la tablet</strong>, cifradas con un hash; nunca se envían a la nube.</li>
-      <li><strong>Correo del administrador:</strong> solo si decide "Proteger con mi correo", para poder restaurar el negocio en otra tablet.</li>
-      <li><strong>Datos del negocio:</strong> nombre, dirección, teléfono y logo que salen en el ticket; ventas, cortes de caja, productos, precios, inventario y gastos.</li>
+      <li><strong>Trabajadores del negocio:</strong> nombre, nombre de usuario, puesto (cajero o administrador), permisos y sueldo mensual, para entrar a la app, saber quién hizo cada venta y corte, y calcular la ganancia del negocio.</li>
+      <li><strong>Clientes con fiado:</strong> solo si el negocio usa esa función: nombre, teléfono, límite de crédito, lo que deben y sus abonos. Los captura el negocio y se guardan en la tablet y en la nube.</li>
+      <li><strong>Proveedores:</strong> nombre, teléfono y notas que escriba el negocio.</li>
+      <li><strong>Contraseñas de los trabajadores, PIN y preguntas de seguridad:</strong> se guardan <strong>solo en la tablet</strong>, protegidos con un hash; nunca se envían a la nube.</li>
+      <li><strong>Correo:</strong> el del administrador (Minlux Caja), para poder restaurar el negocio en otra tablet, y el del dueño (Minlux Dueño), solo si decide entrar con correo, para recuperar sus sucursales en otro celular. La contraseña de esa cuenta de correo la maneja Firebase Authentication.</li>
+      <li><strong>Datos del negocio:</strong> nombre, dirección, teléfono y logo que salen en el ticket; ventas, cortes de caja, productos, precios, inventario, movimientos de efectivo y gastos.</li>
       <li><strong>Identificadores técnicos:</strong> un identificador anónimo de la instalación y el modelo del dispositivo, para saber qué tablets y celulares tienen permiso de ver los datos de cada negocio.</li>
       <li><strong>Reportes de fallas:</strong> tipo de dispositivo, versión de Android y el detalle técnico de un error, para poder corregirlo. No incluyen ventas ni datos de los trabajadores.</li>
     </ul>
+
+    <p><strong>Cámara:</strong> se usa solo para leer códigos de barras. La imagen se analiza en el mismo equipo: no se guardan ni se envían fotos o videos.</p>
 
     <h2>2. Para qué se usa</h2>
     <ul>
@@ -45,24 +49,24 @@
     <p>La información <strong>no se usa para publicidad ni se vende</strong> a nadie. Las apps no muestran anuncios ni cobran pagos dentro de la app.</p>
 
     <h2>3. Servicios de terceros</h2>
-    <p>La información se guarda en servicios de <strong>Google Firebase</strong>, que la procesan por cuenta del Desarrollador y solo para prestar el servicio: <strong>Cloud Firestore</strong> (la base de datos en la nube), <strong>Firebase Authentication</strong> (las sesiones y el correo del administrador) y <strong>Firebase Crashlytics</strong> (los reportes de fallas). Los servidores pueden estar fuera de México. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacidad de Firebase</a>.</p>
+    <p>La información se guarda en servicios de <strong>Google Firebase</strong>, que la procesan por cuenta del Desarrollador y solo para prestar el servicio: <strong>Cloud Firestore</strong> (la base de datos en la nube), <strong>Firebase Authentication</strong> (las sesiones y los correos del administrador y del dueño) y <strong>Firebase Crashlytics</strong> (los reportes de fallas). Los servidores pueden estar fuera de México. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacidad de Firebase</a>.</p>
 
     <h2>4. Seguridad</h2>
     <ul>
       <li>La información viaja cifrada entre los dispositivos y la nube.</li>
       <li>Solo los dispositivos dados de alta en un negocio (con un código de vinculación de un solo uso) pueden ver sus datos.</li>
-      <li>Las contraseñas nunca salen de la tablet.</li>
+      <li>Las contraseñas de los trabajadores nunca salen de la tablet.</li>
       <li>Las apps no guardan respaldos automáticos de Android con los datos del negocio.</li>
     </ul>
 
     <h2>5. Cómo borrar tu cuenta y tus datos</h2>
     <p>Desde la app, sin tener que escribirnos:</p>
     <ul>
-      <li><strong>Minlux Caja:</strong> Panel administrador → Mi negocio → <em>Borrar mi cuenta y todos los datos</em>. Borra de la nube el negocio completo (ventas, cortes, productos, usuarios, gastos), la cuenta de correo, el acceso de los celulares vinculados y todo lo que hay en la tablet.</li>
-      <li><strong>Minlux Dueño:</strong> Inicio → <em>Borrar mis datos de este celular</em>. Quita el acceso del celular a todas sus sucursales y borra sus datos de la app.</li>
+      <li><strong>Minlux Caja:</strong> Panel administrador → Datos del negocio → <em>Borrar mi cuenta y todos los datos</em>. Borra de la nube el negocio completo (ventas, cortes, productos, usuarios, clientes, proveedores, gastos), la cuenta de correo, el acceso de los celulares vinculados y todo lo que hay en la tablet.</li>
+      <li><strong>Minlux Dueño:</strong> Inicio → <em>Borrar mi cuenta de Minlux Dueño</em>. Quita el acceso a todas las sucursales (en todos los celulares que usen el mismo correo) y borra los datos de la app. Para salir solo en un celular está <em>Cerrar sesión en este celular</em>.</li>
     </ul>
     <p>Si ya no tienes la tablet, consulta <a href="eliminar-cuenta.html">cómo pedir que borremos tu cuenta</a>.</p>
-    <p>Un trabajador puede pedir al administrador de su negocio que corrija o desactive su usuario (Panel → Usuarios).</p>
+    <p>Un trabajador puede pedir al administrador de su negocio que corrija o desactive su usuario (Panel → Usuarios), y un cliente con fiado puede pedir al negocio que corrija o borre sus datos.</p>
 
     <h2>6. Menores de edad</h2>
     <p>Las apps son herramientas de trabajo para negocios y no están dirigidas a menores de edad.</p>
